@@ -1,0 +1,71 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>formulario de registro</title>
+  <link href="CSS/page-index.css" rel="stylesheet" type="text/css" />
+  <script src="JS/script.js"></script>
+</head>
+
+<body>
+
+  
+    <form action="processa_estoque.php" method="post">
+  
+ 
+        <label for="id_produto">ID do Produto:</label>
+          <input type="text" id="id_produto" name="id_produto" required>
+        
+          
+        
+          
+        <label for="quantidade_produto">Nova Quantidade:</label>
+          <input type="text" id="quantidade_produto" name="quantidade_produto" required>
+        
+          
+        
+        <input type="submit" value="Atualizar Estoque">
+        
+        
+        </form>
+
+  <div class="background"></div>
+   <!--
+  <form id="loginForm" method="post" action="">
+    <label for="username">Usuário:</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Senha:</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit">Entrar</button>
+    
+    <button type="button" id="adminBtn" onclick="loginAsAdmin()">Entrar como Administrador</button>
+  </form>
+
+-->
+
+<h2>Estoque</h2>
+
+    <form action="registrar.php" method="post">
+        <label for="name">Nome Produto:</label>
+        <input type="name" id="nome_prod" name="produto" required>
+
+        <label for="number">Quantidade pro:</label>
+        <input type="number" id="quant_prod" name="quant" required>
+
+        <button type="submit">Atualizar</button>
+    </form>
+
+
+  <script src="JS/page-index.js"></script>
+
+  <script src="https://replit.com/public/js/replit-badge-v2.js" theme="dark" position="bottom-right"></script>
+  
+</body>
+
+</html>

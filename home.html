@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="CSS/index-header.css">
+    <link rel="stylesheet" type="text/css" href="CSS/page-home.css">
+    <title>Cantina Escolar</title>
+     <script src="JS/cab.js"></script>
+  
+     <style>
+       .produto{
+         width:200px;
+         height:200px;
+       }
+       .ooo{
+         display: flex;
+         float: left;
+       }
+
+       
+     </style>
+   
+</head>
+  
+
+
+  <header>
+    <nav class="nav-bar">
+      <div class="logo">
+        <img class="cab-logo" src="fotos/TCR-removebg-preview.png" alt="logo">
+      </div>
+      <div class="nav-list">
+        <ul>
+          <li class="nav-item"><a href="home.html" class="nav-link">Início</a></li>
+          <li class="nav-item"><a href="CARRINHO2.html" class="nav-link">Projetos</a></li>
+          <li class="nav-item"><a href="sobre.html" class="nav-link"> Sobre</a></li>
+          <li class="nav-item"><a id="car" class="nav-link" onclick="toggleCartVisibility()">Carrinho</a></li>
+        </ul>
+      </div>
+      <div class="login-button">
+        <button><a href="#">Entrar</a></button>
+      </div>
+
+      <div class="mobile-menu-icon">
+        <button onclick="menuShow()"><img class="icon" src="fotos/list.svg" alt=""></button>
+      </div>
+    </nav>
+    <div class="mobile-menu">
+      <ul>
+        <li class="nav-item"><a href="carrinho.html" class="nav-link">Início</a></li>
+        <li class="nav-item"><a href="CARRINHO2.html" class="nav-link">Projetos</a></li>
+        <li class="nav-item"><a id="car" class="nav-link" onclick="toggleCartVisibility()">Carrinho</a></li>
+      </ul>
+
+      <div class="login-button">
+        <button><a href="index.html">Entrar</a></button>
+      </div>
+    </div>
+  </header>
+  
+
+  
+
+<div class="title">
+    <h1>Cantina Escolar</h1>
+</div>
+  
+<div class="pontuacao-container">
+    <div class="nome">Nome do Jogador</div>
+    <div class="pontuacao">1000</div>
+</div>
+
+<div class="container" id="productList">
+    <!-- Products will be dynamically added here -->
+</div>
+
+  <style>
+    .ver-car{
+      width: 0px;
+      height: 0px;
+      opacity: 0;
+    }
+
+    .ver-car-n{
+      width: 220px;
+      height: 720px;
+    }
+
+    .cartItems{
+      padding-top: 50px;
+    }
+
+
+  </style>
+
+  <div class="cart ver-car" id="cart">
+    <div class="row border border-1">
+        <h2 class=" col">Carrinho</h2>
+        <button class="" onclick="toggleCartVisibility()">X</button>
+        <div id="cartItems"></div>
+        <p id="total" class="">Total: R$ 0.00</p>
+        <button class="" onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+  </div>
+
+<script>
+  
+  function toggleCartVisibility() {
+      var cart = document.getElementById("cart");
+      if (cart.classList.contains("ver-car")) {
+          cart.classList.remove("ver-car");
+          cart.classList.add("ver-car-n");
+      } else {
+          cart.classList.remove("ver-car-n");
+          cart.classList.add("ver-car");
+      }
+  }
+  
+    let cartItems = [];
+    let total = 0;
+    const maxItems = 5;
+
+
+  function addToCart(productName, price) {
+      if (cartItems.length < maxItems) {
+          cartItems.push({ name: productName, price: price }); 
+          total += price;
+
+          updateCart();
+
+          // Adicione um alerta quando um produto for adicionado ao carrinho
+          alert(`Produto adicionado ao carrinho: ${productName}`);
+      } else {
+          alert('Limite de 5 produtos atingido no carrinho!');
+      }
+  }
+    
+    function updateCart() {
+        const cartItemsElement = document.getElementById('cartItems');
+        const totalElement = document.getElementById('total');
+
+        cartItemsElement.innerHTML = '';
+        cartItems.forEach(item => {
+            const cartItemElement = document.createElement('div');
+            cartItemElement.classList.add('cart-item');
+            cartItemElement.textContent = `${item.name} - R$ ${item.price.toFixed(2)}`;
+            cartItemsElement.appendChild(cartItemElement);
+        });
+
+        totalElement.textContent = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    // Simulação de dados dinâmicos
+    const productsData = [
+        { name: 'cocacola', price: 5.99 },
+        { name: 'hamburguer', price: 8.99 },
+        { name: 'folhadofrango', price: 7.49 },
+        { name: 'folhadocalabresa', price: 6.99 },
+        { name: 'esfiha', price: 3.99 },
+        { name: 'energetico', price: 4.49 },
+        { name: 'guarana', price: 2.99 },
+        { name: 'fanta', price: 1.99 },
+        { name: 'cocacola', price: 5.99 },
+        { name: 'hamburguer', price: 8.99 },
+        { name: 'folhadofrango', price: 7.49 },
+        { name: 'folhadocalabresa', price: 6.99 },
+        { name: 'esfiha', price: 3.99 },
+        { name: 'energetico', price: 4.49 },
+        { name: 'guarana', price: 2.99 },
+        { name: 'fanta', price: 1.99 },
+        
+        // Adicione mais produtos conforme necessário
+    ];
+
+    // Função para adicionar produtos dinamicamente à página
+    function renderProducts() {
+        const productListElement = document.getElementById('productList');
+
+        productsData.forEach(product => {
+            const productElement = document.createElement('div');
+            productElement.classList.add('product');
+            productElement.innerHTML = `
+                <h3>${product.name}</h3>
+                <img src="imgprod/${product.name}.png" alt="${product.name}" class="produto">
+                <p>R$ ${product.price.toFixed(2)}</p>
+                <button class="add-to-cart-btn" onclick="addToCart('${product.name}', ${product.price})">Adicionar ao Carrinho</button>
+            `;
+            productListElement.appendChild(productElement);
+        });
+    }
+
+    // Chama a função para renderizar os produtos
+    renderProducts();
+
+
+    function removeFromCart(index) {
+        // Remover o item do carrinho com base no índice
+        const removedItem = cartItems.splice(index, 1)[0];
+        total -= removedItem.price;
+
+        // Atualizar o carrinho após a remoção
+        updateCart();
+    }
+
+    function updateCart() {
+        const cartItemsElement = document.getElementById('cartItems');
+        const totalElement = document.getElementById('total');
+
+        cartItemsElement.innerHTML = '';
+        cartItems.forEach((item, index) => {
+            const cartItemElement = document.createElement('div');
+            cartItemElement.classList.add('cart-item');
+            cartItemElement.innerHTML = `
+                <span>${item.name} - R$ ${item.price.toFixed(2)}</span>
+                <button onclick="removeFromCart(${index})">Remover</button>
+            `;
+            cartItemsElement.appendChild(cartItemElement);
+        });
+
+        totalElement.textContent = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    function finalizarCompra() {
+        // Lógica para finalizar a compra
+        console.log('Compra finalizada!');
+    }
+
+  
+</script>
+
+  <footer>
+
+    <p>3°DS tarde <br>
+    
+    </p>
+
+  </footer>
+
+</body>
+</html>

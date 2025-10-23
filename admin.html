@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="CSS/index-header.css">
+  <link rel="stylesheet" type="text/css" href="CSS/page-admin.css">
+  <title>Página do Admin</title>
+   <script src="JS/cab.js"></script>
+</head>
+
+<body>
+
+
+  <header>
+    <nav class="nav-bar">
+      <div class="logo">
+        <img class="cab-logo" src="fotos/TCR-removebg-preview.png" alt="logo">
+      </div>
+      <div class="nav-list">
+        <ul>
+          <li class="nav-item"><a href="home.html" class="nav-link">Início</a></li>
+          <li class="nav-item"><a href="CARRINHO2.html" class="nav-link">Projetos</a></li>
+          <li class="nav-item"><a href="carrinho.html" class="nav-link"> Sobre</a></li>
+        </ul>
+      </div>
+      <div class="login-button">
+        <button><a href="#">Entrar</a></button>
+      </div>
+
+      <div class="mobile-menu-icon">
+        <button onclick="menuShow()"><img class="icon" src="fotos/list.svg" alt=""></button>
+      </div>
+    </nav>
+    <div class="mobile-menu">
+      <ul>
+        <li class="nav-item"><a href="carrinho.html" class="nav-link">Início</a></li>
+        <li class="nav-item"><a href="CARRINHO2.html" class="nav-link">Projetos</a></li>
+        <li class="nav-item"><a href="carrinho2.html" class="nav-link">Carrinho</a></li>
+      </ul>
+
+      <div class="login-button">
+        <button><a href="index.html">Entrar</a></button>
+      </div>
+    </div>
+  </header>
+
+
+  <h1>Administração - Produtos Disponíveis</h1>
+  <h2>Bem vindo Péricles</h2>
+
+  <p>
+    Vamos colocar os produtos dispóniveis no dia
+  </p>
+
+  <div class="product-list" id="productList">
+    <!-- Products will be dynamically added here -->
+  </div>
+
+  <script>
+    // Simulação de dados dinâmicos
+    const productsData = [
+      {name: 'COCA 2L', quantity: 3},
+      {name: 'HAMBURGAO', quantity: 15},
+      {name: 'FRANGO', quantity: 10},
+      {name: 'CALABRESO', quantity: 15},
+      {name: 'ESFIHA', quantity: 10},
+      {name: 'ENERGÉTICO', quantity: 15},
+      {name: 'GUARANA', quantity: 10},
+      {name: 'fanta ', quantity: 15},
+      // Adicione mais produtos conforme necessário
+    ];
+
+    // Função para adicionar produtos dinamicamente à página
+    function renderProducts() {
+      const productListElement = document.getElementById('productList');
+
+      productsData.forEach(product => {
+        const productElement = document.createElement('div');
+        productElement.classList.add('product');
+        productElement.innerHTML = `
+                    <h3>${product.name}</h3>
+                    <p class="quantity">Quantidade: <span id="${product.name}Quantity">${product.quantity}</span></p>
+                    <button class="btn" onclick="increaseQuantity('${product.name}')">Adicionar</button>
+                    <button class="btn" onclick="decreaseQuantity('${product.name}')">Excluir</button>
+                `;
+        productListElement.appendChild(productElement);
+      });
+    }
+
+    // Função para aumentar a quantidade
+    function increaseQuantity(productName) {
+      const quantityElement = document.getElementById(`${productName}Quantity`);
+      const product = productsData.find(product => product.name === productName);
+      if (product) {
+        product.quantity++;
+        quantityElement.textContent = product.quantity;
+      }
+    }
+
+    // Função para diminuir a quantidade
+    function decreaseQuantity(productName) {
+      const quantityElement = document.getElementById(`${productName}Quantity`);
+      const product = productsData.find(product => product.name === productName);
+      if (product && product.quantity > 0) {
+        product.quantity--;
+        quantityElement.textContent = product.quantity;
+      }
+    }
+
+    // Chama a função para renderizar os produtos
+    renderProducts();
+  </script>
+
+
+  <footer>
+
+    <p>3°DS tarde </p>
+
+  </footer>
+  
+</body>
+
+</html>
